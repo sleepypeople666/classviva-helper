@@ -1,0 +1,19 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Packaging & signing artifacts
+*.zip
+*.crx
+*.pem
+
+# Local secrets & logs
+.env
+.env.*
+*.log
+node_modules/
