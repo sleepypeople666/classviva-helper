@@ -15,6 +15,7 @@ import {
   PROVIDER_PRESETS,
   runWithConcurrency
 } from '../lib/ai-client.js';
+import { compareSemver } from '../lib/update-checker.js';
 import '../lib/mathml-to-latex.js';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -22,7 +23,7 @@ const root = path.resolve(import.meta.dirname, '..');
 // 1. Validate manifest.json v2.2.0 and referenced files + real PNG dimensions
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
 assert.equal(manifest.manifest_version, 3, 'Must be Manifest V3');
-assert.equal(manifest.version, '2.5.0', 'Version bumped to 2.5.0');
+assert.equal(manifest.version, '2.5.1', 'Version bumped to 2.5.1');
 assert.ok(manifest.permissions.includes('clipboardRead'), 'clipboardRead permission declared');
 assert.ok(manifest.permissions.includes('clipboardWrite'), 'clipboardWrite permission declared');
 assert.ok(manifest.action, 'action key must exist');
@@ -65,6 +66,7 @@ const jsFiles = [
   'lib/webwork-sanitizer.js',
   'lib/prompt-utils.js',
   'lib/ai-client.js',
+  'lib/update-checker.js',
   'sidepanel/sidepanel.js'
 ];
 for (const rel of jsFiles) {
@@ -252,5 +254,13 @@ assert.ok(sidepanelJs.includes('runQueueCountdown'), 'Live per-second countdown 
 assert.ok(sidepanelJs.includes('CHECK_REVIEW'), 'FSM checks review score before advancing');
 assert.ok(sidepanelJs.includes('FINISH_REVIEW'), 'FSM explicitly clicks 结束回顾 after review');
 assert.ok(sidepanelJs.includes('ADVANCE_AFTER_REVIEW'), 'FSM discovers and enters next quiz/chapter from view.php');
+assert.ok(html.includes('update-banner'), 'Update notification banner exists in sidepanel.html');
+assert.ok(html.includes('edge://extensions/'), 'Edge extension update guide included in sidepanel.html');
 
-console.log('ALL EXTENSION v2.5.0 CHECKS PASSED!');
+// 9. Test semver comparison for GitHub update checker
+assert.equal(compareSemver('v2.5.1', '2.5.0'), 1);
+assert.equal(compareSemver('2.10.0', '2.5.1'), 1);
+assert.equal(compareSemver('v2.5.1', '2.5.1'), 0);
+assert.equal(compareSemver('2.4.9', '2.5.1'), -1);
+
+console.log('ALL EXTENSION v2.5.1 CHECKS PASSED!');

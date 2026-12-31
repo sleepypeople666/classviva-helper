@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ClassViva 作业助手 v2.5.0</title>
+  <title>ClassViva 作业助手 v2.5.1</title>
   <link rel="stylesheet" href="sidepanel.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
       <div class="brand">
         <img src="../icons/icon-48.png" alt="" width="24" height="24" class="brand-icon">
         <div>
-          <h1 class="app-title">ClassViva 作业助手 <span class="ver-tag">v2.5</span></h1>
+          <h1 class="app-title">ClassViva 作业助手 <span class="ver-tag">v2.5.1</span></h1>
           <p id="page-meta" class="page-meta">等待扫描当前页面...</p>
         </div>
       </div>
@@ -36,6 +36,17 @@
       </div>
     </nav>
   </header>
+
+  <div id="update-banner" class="update-banner" role="status" aria-live="polite" hidden>
+    <div class="update-banner-info">
+      <strong id="update-banner-title">发现新版本</strong>
+      <span class="update-banner-hint">下载解压覆盖原文件夹，在扩展页点「重新加载」即可（不丢 Key）</span>
+    </div>
+    <div class="update-banner-actions">
+      <a id="update-download-link" href="https://github.com/sleepypeople666/classviva-helper/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">去下载 ↗</a>
+      <button type="button" id="btn-dismiss-update" class="btn btn-secondary btn-sm">稍后</button>
+    </div>
+  </div>
 
   <div id="queue-banner" class="queue-banner" role="status" aria-live="polite" hidden>
     <div class="queue-banner-info">
@@ -384,6 +395,19 @@
             <li><strong>硅基流动官网</strong>：<a href="https://www.siliconflow.cn" target="_blank" rel="noopener noreferrer">https://www.siliconflow.cn</a> → 右上角登录进入控制台（新注册送免费额度，也支持支付宝充值）→ 左侧 <strong>「API 密钥」</strong> 新建 Key。支持同时调满血 <code>deepseek-ai/DeepSeek-R1</code> 做高数 + <code>Qwen/Qwen2.5-VL-72B-Instruct</code> 看函数图像！</li>
             <li><strong>阿里云百炼官网</strong>：<a href="https://bailian.console.aliyun.com" target="_blank" rel="noopener noreferrer">https://bailian.console.aliyun.com</a> → 直接用<strong>支付宝扫码登录</strong>，新用户送百万免费 Token，右上角「API-KEY」创建密钥即可。</li>
           </ol>
+        </article>
+
+        <article class="guide-block">
+          <h3>Edge / Chrome 插件如何无损更新（不丢 API Key）</h3>
+          <ol class="guide-steps">
+            <li>看到顶部出现 <strong>「发现新版本」</strong> 提示条时，点 <strong>「去下载 ↗」</strong> 下载新版 ZIP（也可点下面按钮手动检查）。</li>
+            <li>把新版 ZIP <strong>直接解压覆盖</strong> 原来的 <code>classviva-helper</code> 文件夹（<strong>千万不要点「移除/删除」插件</strong>！）。</li>
+            <li>在 Edge 打开 <code>edge://extensions/</code>（Chrome 打开 <code>chrome://extensions/</code>），点本插件卡片上的 <strong>「重新加载」</strong>，关掉旧侧边栏再重开即可生效，你的 API Key 会完整保留。</li>
+          </ol>
+          <div class="row-actions guide-update-actions">
+            <button type="button" id="btn-check-update-manual" class="btn btn-secondary btn-sm">立即检查 GitHub 新版本</button>
+            <a href="https://github.com/sleepypeople666/classviva-helper/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">打开 Releases 页面 ↗</a>
+          </div>
         </article>
 
         <article class="guide-block">

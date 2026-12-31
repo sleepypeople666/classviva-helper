@@ -13,6 +13,10 @@ import {
   computeQuestionsFingerprint,
   parseBatchResponse
 } from '../lib/prompt-utils.js';
+import {
+  checkForExtensionUpdate,
+  dismissUpdateVersion
+} from '../lib/update-checker.js';
 import { sanitizeWebWorkAnswer } from '../lib/webwork-sanitizer.js';
 
 const state = {
@@ -61,6 +65,11 @@ const state = {
 const els = {
   pageMeta: document.getElementById('page-meta'),
   tabCountBadge: document.getElementById('tab-count-badge'),
+  updateBanner: document.getElementById('update-banner'),
+  updateBannerTitle: document.getElementById('update-banner-title'),
+  updateDownloadLink: document.getElementById('update-download-link'),
+  btnDismissUpdate: document.getElementById('btn-dismiss-update'),
+  btnCheckUpdateManual: document.getElementById('btn-check-update-manual'),
   queueBanner: document.getElementById('queue-banner'),
   queueBannerTitle: document.getElementById('queue-banner-title'),
   queueBannerSub: document.getElementById('queue-banner-sub'),
@@ -2219,6 +2228,12 @@ function setupEvents() {
   els.btnRecGuide?.addEventListener('click', () => activateTab(tabs[3]));
   els.btnRecSettings?.addEventListener('click', () => activateTab(tabs[2]));
   els.btnJumpGuide.addEventListener('click', () => activateTab(tabs[3]));
+  els.btnDismissUpdate?.addEventListener('click', async () => {
+    const ver = els.updateBanner?.dataset.version || '';
+    if (els.updateBanner) els.updateBanner.hidden = true;
+    if (ver) await dismissUpdateVersion(ver);
+  });
+  els.btnCheckUpdateManual?.addEventListener('click', () => runUpdateCheck(true));
 
   els.btnCopyAllPrompt.addEventListener('click', () => copyBatchPrompt(false));
   els.btnCopyUnfilledPrompt.addEventListener('click', () => copyBatchPrompt(true));
@@ -2329,6 +2344,37 @@ function setupEvents() {
   });
 }
 
+async function runUpdateCheck(manual = false) {
+  const currentVersion = chrome.runtime.getManifest?.()?.version || '2.5.1';
+  if (manual && els.btnCheckUpdateManual) {
+    els.btnCheckUpdateManual.disabled = true;
+    els.btnCheckUpdateManual.textContent = '检查中...';
+  }
+  try {
+    const info = await checkForExtensionUpdate(currentVersion, manual);
+    if (info?.hasUpdate && els.updateBanner) {
+      els.updateBanner.dataset.version = info.latestVersion;
+      els.updateBannerTitle.textContent = `发现新版本 v${info.latestVersion}（当前 v${currentVersion}）`;
+      els.updateDownloadLink.href = info.releaseUrl || info.downloadUrl;
+      els.updateBanner.hidden = false;
+      if (manual) {
+        showStatus(`发现新版本 v${info.latestVersion}！请点击顶部「去下载 ↗」获取新版压缩包。`);
+      }
+    } else if (manual) {
+      if (info && info.hasUpdate === false) {
+        showStatus(`当前已是最新版本（v${currentVersion}）。`);
+      } else {
+        showStatus(`暂时无法连接 GitHub 检查更新（不影响正常做题），可稍后手动打开 Releases 查看。`);
+      }
+    }
+  } finally {
+    if (manual && els.btnCheckUpdateManual) {
+      els.btnCheckUpdateManual.disabled = false;
+      els.btnCheckUpdateManual.textContent = '立即检查 GitHub 新版本';
+    }
+  }
+}
+
 async function init() {
   setupTabs();
   setupEvents();
@@ -2336,6 +2382,8 @@ async function init() {
   populateSettingsForm(state.config);
   updateProviderPill();
   await scanCurrentTab(true, true);
+  // Quiet background update check (cached 6h, never blocks solving)
+  runUpdateCheck(false);
 }
 
 init();

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "ClassViva 作业助手",
-  "version": "2.5.0",
-  "description": "ClassViva / Moodle 数学作业助手：强烈推荐导入智谱/DeepSeek 等国内免梯 API，支持一键解完本页并提交、一键顺着章节跨章自动答题（含自动结束回顾、间隔倒计时与 0 分熔断）及方程 y= 自动补齐。",
+  "version": "2.5.1",
+  "description": "ClassViva / Moodle 数学作业助手（Edge/Chrome 通用）：推荐导入智谱/DeepSeek 等国内免梯 API，支持一键解完本页并提交、顺着章节自动答题、方程 y= 兜底及 GitHub 新版本自动提醒。",
   "icons": {
     "16": "icons/icon-16.png",
     "48": "icons/icon-48.png",
